@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travelss - Premium Bus Booking & Fleet Management</title>
+    <meta name="description" content="Experience effortless and luxurious bus travel across India with Travelss. Real-time seat selection, instant PNR generation, and 24/7 support.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Glow Effect -->
+    <div class="glow-bg"></div>
+
+    <!-- Header / Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i data-lucide="bus"></i>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">Travelss</span>
+                    <span class="brand-sub">Bus Booking System</span>
+                </div>
+            </div>
+
+            <nav class="nav-links">
+                <a href="#search" class="nav-link active"><i data-lucide="search"></i> Search Buses</a>
+                <a href="#bookings-section" class="nav-link" id="nav-bookings-link"><i data-lucide="ticket"></i> My Bookings (<span id="booking-badge-count">1</span>)</a>
+                <a href="/home" target="_blank" class="nav-link servlet-pill"><i data-lucide="server"></i> Servlet (/home)</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="btn btn-outline" id="quick-track-btn"><i data-lucide="navigation"></i> Live Tracker</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="badge-pill">
+                <span class="pulse-dot"></span>
+                <span>Next-Gen Bus Travel & Instant PNR Confirmation</span>
+            </div>
+            <h1 class="hero-title">Book Smarter. Travel Better with <span class="gradient-text">Travelss</span></h1>
+            <p class="hero-subtitle">Connecting over 500+ cities with luxury multi-axle Volvo, Scania, and electric coaches at guaranteed best prices.</p>
+
+            <!-- Search Card -->
+            <div class="search-card" id="search">
+                <form id="busSearchForm" class="search-form">
+                    <div class="input-group">
+                        <label for="fromInput"><i data-lucide="map-pin"></i> FROM</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="fromInput" placeholder="Departure City (e.g. Mumbai)" autocomplete="off" value="Mumbai" required>
+                        </div>
+                    </div>
+
+                    <button type="button" class="swap-btn" id="swapBtn" title="Swap Cities">
+                        <i data-lucide="arrow-left-right"></i>
+                    </button>
+
+                    <div class="input-group">
+                        <label for="toInput"><i data-lucide="map-pin"></i> TO</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="toInput" placeholder="Destination City (e.g. Goa)" autocomplete="off" value="Goa" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="dateInput"><i data-lucide="calendar"></i> TRAVEL DATE</label>
+                        <div class="input-wrapper">
+                            <input type="date" id="dateInput" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group submit-group">
+                        <label>&nbsp;</label>
+                        <button type="submit" class="btn btn-primary btn-search-hero" id="searchSubmitBtn">
+                            <i data-lucide="search"></i>
+                            <span>Search Buses</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Quick Route Filter Chips -->
+                <div class="quick-routes">
+                    <span class="quick-label">Popular Routes:</span>
+                    <button class="chip" data-from="Mumbai" data-to="Goa">Mumbai ➔ Goa</button>
+                    <button class="chip" data-from="Bangalore" data-to="Chennai">Bangalore ➔ Chennai</button>
+                    <button class="chip" data-from="Delhi" data-to="Jaipur">Delhi ➔ Jaipur</button>
+                    <button class="chip" data-from="Hyderabad" data-to="Bangalore">Hyderabad ➔ Bangalore</button>
+                    <button class="chip" data-from="Delhi" data-to="Manali">Delhi ➔ Manali</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Counter -->
+        <section class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-icon"><i data-lucide="shield-check"></i></div>
+                <div class="stat-info">
+                    <h3>100% Safe</h3>
+                    <p>Verified sanitized buses</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i data-lucide="clock"></i></div>
+                <div class="stat-info">
+                    <h3>99.2% On-Time</h3>
+                    <p>Punctual departures</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i data-lucide="tag"></i></div>
+                <div class="stat-info">
+                    <h3>Zero Extra Fees</h3>
+                    <p>Transparent pricing</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i data-lucide="headphones"></i></div>
+                <div class="stat-info">
+                    <h3>24x7 Support</h3>
+                    <p>Instant booking help</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Servlet Integration Info Banner -->
+        <section class="servlet-banner">
+            <div class="servlet-banner-content">
+                <div class="servlet-tag"><i data-lucide="cpu"></i> Backend Connected</div>
+                <h3>Jakarta Servlet Endpoint Active: <code>@WebServlet("/home")</code></h3>
+                <p>The backend routes static files and handles the exact servlet logic from <code>hello.java</code>.</p>
+            </div>
+            <div class="servlet-actions">
+                <a href="/home" target="_blank" class="btn btn-secondary">
+                    <i data-lucide="external-link"></i> Test /home Servlet
+                </a>
+            </div>
+        </section>
+
+        <!-- Available Buses Results Section -->
+        <section class="results-container" id="resultsSection">
+            <div class="results-header">
+                <div>
+                    <h2 class="section-title" id="resultsTitle">Available Buses</h2>
+                    <p class="section-subtitle" id="resultsSubtitle">Showing coaches matching your travel criteria</p>
+                </div>
+                <div class="filter-controls">
+                    <span class="filter-label">Sort by:</span>
+                    <select id="sortBuses" class="select-control">
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="rating-desc" selected>Highest Rated</option>
+                        <option value="duration-asc">Fastest Duration</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Bus Cards List -->
+            <div id="busList" class="bus-list">
+                <!-- Dynamically populated by JS -->
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Searching for available luxury coaches...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Bookings Section -->
+        <section class="bookings-section" id="bookings-section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title"><i data-lucide="ticket"></i> My Bookings & E-Tickets</h2>
+                    <p class="section-subtitle">View your confirmed PNRs, download passes, or manage reservations</p>
+                </div>
+                <button class="btn btn-outline" id="refreshBookingsBtn"><i data-lucide="refresh-cw"></i> Refresh</button>
+            </div>
+
+            <div id="bookingsList" class="bookings-list">
+                <!-- Dynamically loaded from backend -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Seat Selection Modal -->
+    <div class="modal-backdrop" id="seatModalBackdrop">
+        <div class="seat-modal" id="seatModal">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modalBusName">Travelss Royal Express</h3>
+                    <p id="modalBusRoute">Mumbai ➔ Goa • AC Sleeper 2+1</p>
+                </div>
+                <button class="modal-close" id="closeSeatModal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Seat Legend -->
+                <div class="seat-legend">
+                    <div class="legend-item"><span class="seat-sample available"></span> Available</div>
+                    <div class="legend-item"><span class="seat-sample selected"></span> Selected</div>
+                    <div class="legend-item"><span class="seat-sample booked"></span> Booked</div>
+                </div>
+
+                <!-- Bus Layout Container -->
+                <div class="bus-layout-card">
+                    <div class="bus-front">
+                        <div class="steering-wheel"><i data-lucide="disc"></i> Driver</div>
+                        <span class="deck-label">Front of Bus</span>
+                    </div>
+
+                    <div class="seats-grid" id="seatsGrid">
+                        <!-- Seats generated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Selected Seats Summary & Passenger Form -->
+                <div class="booking-summary-pane">
+                    <div class="summary-details">
+                        <div class="sum-row">
+                            <span>Selected Seats:</span>
+                            <strong id="selectedSeatsText" class="highlight">None selected</strong>
+                        </div>
+                        <div class="sum-row">
+                            <span>Base Fare:</span>
+                            <span id="baseFareText">₹0</span>
+                        </div>
+                        <div class="sum-row">
+                            <span>Taxes & GST (5%):</span>
+                            <span id="gstText">₹0</span>
+                        </div>
+                        <div class="sum-row total-row">
+                            <span>Total Payable:</span>
+                            <strong id="totalFareText">₹0</strong>
+                        </div>
+                    </div>
+
+                    <!-- Passenger Input Form -->
+                    <form id="passengerForm" class="passenger-form">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="passName">Primary Passenger Name</label>
+                                <input type="text" id="passName" placeholder="e.g. John Doe" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="passAge">Age</label>
+                                <input type="number" id="passAge" placeholder="28" min="5" max="100" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="passEmail">Email Address</label>
+                                <input type="email" id="passEmail" placeholder="john@example.com" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="passPhone">Phone Number</label>
+                                <input type="tel" id="passPhone" placeholder="+91 9876543210" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-confirm-booking" id="confirmBookingBtn" disabled>
+                            <i data-lucide="check-circle-2"></i> Confirm & Book Ticket
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ticket Confirmation Modal -->
+    <div class="modal-backdrop" id="ticketModalBackdrop">
+        <div class="ticket-modal" id="ticketModal">
+            <div class="ticket-header">
+                <div class="success-icon"><i data-lucide="badge-check"></i></div>
+                <h2>Booking Confirmed!</h2>
+                <p>Your e-ticket has been generated successfully.</p>
+            </div>
+
+            <div class="ticket-card" id="printableTicket">
+                <div class="ticket-top">
+                    <div class="ticket-brand">
+                        <span class="ticket-logo">Travelss</span>
+                        <span class="ticket-tag">Confirmed E-Ticket</span>
+                    </div>
+                    <div class="ticket-pnr">
+                        <span class="label">PNR NUMBER</span>
+                        <h3 id="ticketPnr">TRV-000000</h3>
+                    </div>
+                </div>
+
+                <div class="ticket-journey">
+                    <div class="station">
+                        <h4 id="ticketFrom">Mumbai</h4>
+                        <span class="time" id="ticketDepTime">21:00</span>
+                    </div>
+                    <div class="journey-arrow">
+                        <span id="ticketDuration">10h 30m</span>
+                        <div class="line"></div>
+                        <i data-lucide="bus"></i>
+                    </div>
+                    <div class="station">
+                        <h4 id="ticketTo">Goa</h4>
+                        <span class="time" id="ticketArrTime">07:30</span>
+                    </div>
+                </div>
+
+                <div class="ticket-meta-grid">
+                    <div class="meta-item">
+                        <span class="label">PASSENGER</span>
+                        <span class="val" id="ticketPassName">John Doe</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="label">TRAVEL DATE</span>
+                        <span class="val" id="ticketDate">2026-08-30</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="label">SEAT NO(S)</span>
+                        <span class="val highlight" id="ticketSeats">7, 8</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="label">TOTAL FARE</span>
+                        <span class="val" id="ticketAmount">₹2,625</span>
+                    </div>
+                </div>
+
+                <div class="ticket-footer">
+                    <div class="qr-code-box">
+                        <div class="sim-qr">
+                            <i data-lucide="qr-code"></i>
+                        </div>
+                        <span>Scan for Boarding</span>
+                    </div>
+                    <div class="operator-notes">
+                        <p><strong id="ticketOperator">Travelss Royal Express</strong></p>
+                        <p>Please carry a valid Govt photo ID along with this ticket.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ticket-modal-actions">
+                <button class="btn btn-outline" id="printTicketBtn"><i data-lucide="printer"></i> Print Ticket</button>
+                <button class="btn btn-primary" id="closeTicketModalBtn"><i data-lucide="check"></i> Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <div class="brand">
+                    <div class="brand-icon"><i data-lucide="bus"></i></div>
+                    <span class="brand-name">Travelss</span>
+                </div>
+                <p class="footer-desc">India's modern bus reservation platform connecting thousands of daily routes with seamless ticketing.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Navigation</h4>
+                <a href="#search">Search Buses</a>
+                <a href="#bookings-section">My Bookings</a>
+                <a href="/home" target="_blank">Servlet /home</a>
+                <a href="/api/buses" target="_blank">Bus API</a>
+            </div>
+            <div class="footer-col">
+                <h4>Top Bus Routes</h4>
+                <p>Mumbai to Goa • Bangalore to Chennai</p>
+                <p>Delhi to Jaipur • Hyderabad to Bangalore</p>
+                <p>Pune to Goa • Delhi to Manali</p>
+            </div>
+            <div class="footer-col">
+                <h4>Architecture</h4>
+                <p class="tech-tag">☕ Jakarta Servlet 5.0</p>
+                <p class="tech-tag">🚀 Static Full-Stack Connected</p>
+                <p class="tech-tag">⚡ Node.js Real-time Backend</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Travelss Bus Booking System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- App Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>

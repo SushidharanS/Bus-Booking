@@ -1,0 +1,13 @@
+{
+  "name": "travelss-bus-booking",
+  "version": "1.0.0",
+  "description": "Travelss Bus Booking System with Full-Stack Frontend and Backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["bus-booking", "servlet", "travelss", "fullstack"],
+  "author": "",
+  "license": "ISC"
+}

@@ -1,0 +1,12 @@
+# Local JDK bundle (contains files > 100 MB)
+oracleJdk-26/
+
+# Build outputs
+target/
+bin/
+*.class
+
+# Node / IDE / OS files
+node_modules/
+.DS_Store
+Thumbs.db
